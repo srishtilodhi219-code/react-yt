@@ -1,0 +1,29 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.container{
+   
+    background-color: aqua;
+    height: 400px;
+    width: 400px;
+    font-size: 50px;
+}
+ @media screen and (max-width:600px){
+    .container{
+        height: 300px;
+        width: 300px;
+        background-color: gray;
+      }
+}  
+@media screen and (min-width:800px){
+    .container{
+        height: 200px;
+        width: 200px;
+        background-color: brown;
+    }
+    
+}
+

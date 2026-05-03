@@ -1,0 +1,59 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+
+}
+body{
+    background-color: black;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    background-color: black;
+    display: grid;
+    height: 300px;
+    width: 600px;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(3,1fr);
+    gap: 10px;
+}
+.first{
+    background-color: green;
+    grid-row: 1/4;
+}
+.second{
+    background-color: green;
+    grid-column: 2/4;
+
+}
+.third{
+    background-color: green;
+    grid-row: 2/4;
+    grid-column: 4/5;
+    
+}
+.fourth{
+    background-color:red;
+    
+}
+.five{
+    background-color: red;
+    
+}
+.six{
+    background-color: red;
+    
+}.seven{
+    background-color: yellow;
+    grid-row: 2/3;
+    
+}
+.eigth{
+    background-color: yellow;
+    grid-row: 3/4;
+    grid-column: 3/4;
+    
+}

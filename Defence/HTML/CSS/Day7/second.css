@@ -1,0 +1,40 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: black;
+}
+body{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+.box{
+    height: 50px;
+    width: 400px; background-color: gray;
+    color: white;
+    border: 1px solid white;
+    font-size: 25px;
+    padding: 10px;
+    white-space: nowrap;
+    
+
+    
+}
+p{
+    
+        animation-name: moving;
+    animation-duration: 3s;
+    /* animation-iteration-count: infinite;
+ */
+}
+@keyframes moving { 
+    from{
+        margin-left: 100%;
+    }
+    to{
+        margin: 0%;
+    }
+    
+}

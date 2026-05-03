@@ -1,0 +1,42 @@
+.container{
+    height: 500px;
+    display: flex;
+    justify-content: space-evenly;
+   
+    /* flex-direction: column; */
+    /* align-items: center; */
+    
+    /* flex-wrap: wrap; */
+    
+    
+    background-color: green;
+}
+.box{
+    height: 100px;
+    width: 100px;
+    background-color: aqua;
+    /* flex-direction: row; */
+    border-radius: 50px;
+    margin: 5px;
+    
+
+}
+.first{
+    background-color: aqua;
+   /* flex-grow: 1; */
+
+
+}
+.second{
+    background-color: orange;
+    flex-shrink: 5;
+    align-self: center;
+
+}
+.third{
+    background-color: gray;
+
+}
+.fourth{
+    background-color: brown;
+}

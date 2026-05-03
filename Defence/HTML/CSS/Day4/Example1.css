@@ -1,0 +1,34 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+.container{
+    height: 500px;
+    width: 500px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(2,1fr);
+    
+    gap: 10px;
+    margin: 10px;
+    border-style: double;
+    border-radius: 50px;
+    border-color: blueviolet;
+    
+
+}
+.first{
+    background-color: aqua;
+
+}
+.second{
+    background-color: orange;
+
+}
+.third{
+    background-color: brown;
+}
+.fourth{
+    background-color: blue;
+}

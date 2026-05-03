@@ -1,0 +1,25 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+body{
+    background-color: black;
+   
+}
+.container{
+    
+    display: grid;
+    height: 500px;
+    width: 500px;
+    grid-template-columns: repeat(8,1fr);
+    grid-template-rows: repeat(8,1fr);
+    
+}
+.white{
+    background-color: white;
+
+}
+.brown{
+    background-color: brown;
+}

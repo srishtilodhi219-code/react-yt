@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #081b31;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .choices {
+      display: inline-block;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      background-color: #fff;
+      color: black;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    .choices:hover {
+      transform: scale(1.1);
+    }
+
+    .score-board {
+      margin: 20px;
+      font-size: 20px;
+    }
+
+    #msg {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #333;
+      display: inline-block;
+      border-radius: 10px;
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: orange;
+      color: black;
+    }
+
+    .reset-btn:hover {
+      background-color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Rock Paper Scissors</h1>
+
+  <div>
+    <div class="choices" id="rock">Rock</div>
+    <div class="choices" id="paper">Paper</div>
+    <div class="choices" id="scissors">Scissors</div>
+  </div>
+
+  <div class="score-board">
+    You: <span id="user-score">0</span> |
+    Computer: <span id="comp-score">0</span>
+  </div>
+
+  <div id="msg">Play your move</div>
+
+  <br>
+  <button class="reset-btn" id="reset">Reset Game</button>
+
+  <!-- Sound Effects -->
+  <audio id="click-sound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+  <audio id="win-sound" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+  <audio id="lose-sound" src="https://www.soundjay.com/button/sounds/button-10.mp3"></audio>
+  <audio id="draw-sound" src="https://www.soundjay.com/button/sounds/button-4.mp3"></audio>
+
+  <script>
+    let userScore = 0;
+    let compScore = 0;
+
+    const choices = document.querySelectorAll(".choices");
+    const msg = document.querySelector("#msg");
+
+    const userScorePara = document.querySelector("#user-score");
+    const compScorePara = document.querySelector("#comp-score");
+    const resetBtn = document.querySelector("#reset");
+
+    const clickSound = document.getElementById("click-sound");
+    const winSound = document.getElementById("win-sound");
+    const loseSound = document.getElementById("lose-sound");
+    const drawSound = document.getElementById("draw-sound");
+
+    const genCompChoice = () => {
+      const options = ["rock", "paper", "scissors"];
+      const randIdx = Math.floor(Math.random() * 3);
+      return options[randIdx];
+    };
+
+    const drawGame = () => {
+      msg.innerText = "Game was Draw. Play again";
+      msg.style.backgroundColor = "#555";
+      drawSound.play();
+    };
+
+    const showWinner = (userWin, userChoice, compChoice) => {
+      if (userWin) {
+        userScore++;
+        userScorePara.innerText = userScore;
+        msg.innerText = `You win! Your ${userChoice} beats ${compChoice}`;
+        msg.style.backgroundColor = "green";
+        winSound.play();
+      } else {
+        compScore++;
+        compScorePara.innerText = compScore;
+        msg.innerText = `You lost! ${compChoice} beats ${userChoice}`;
+        msg.style.backgroundColor = "red";
+        loseSound.play();
+      }
+    };
+
+    const playGame = (userChoice) => {
+      clickSound.play();
+      const compChoice = genCompChoice();
+
+      if (userChoice === compChoice) {
+        drawGame();
+      } else {
+        let userWin = true;
+
+        if (userChoice === "rock") {
+          userWin = compChoice === "paper" ? false : true;
+        } else if (userChoice === "paper") {
+          userWin = compChoice === "scissors" ? false : true;
+        } else {
+          userWin = compChoice === "rock" ? false : true;
+        }
+
+        showWinner(userWin, userChoice, compChoice);
+      }
+    };
+
+    const resetGame = () => {
+      userScore = 0;
+      compScore = 0;
+      userScorePara.innerText = 0;
+      compScorePara.innerText = 0;
+      msg.innerText = "Game reset. Play again!";
+      msg.style.backgroundColor = "#333";
+    };
+
+    choices.forEach((choice) => {
+      choice.addEventListener("click", () => {
+        const userChoice = choice.getAttribute("id");
+        playGame(userChoice);
+      });
+    });
+
+    resetBtn.addEventListener("click", resetGame);
+  </script>
+
+</body>
+</html>

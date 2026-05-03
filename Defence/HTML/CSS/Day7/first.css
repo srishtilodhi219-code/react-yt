@@ -1,0 +1,42 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.container{
+    background-color: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box{
+    background-color: white;
+    height: 100px;
+    width: 100px;
+    cursor: pointer;
+    transition-property: all ;
+    transition-duration: 10s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+.first{
+    height: 50px;
+    width: 50px;
+    background-color: orange;
+    border-radius: 50%;
+    box-shadow: 0px 0px 10px 10px red;
+    transition-property: all;
+    transition-duration: 3s;
+}
+.box:hover{
+    background-color: aqua;
+    width: 500px;
+    height: 500px;
+}
+.first:hover{
+    height: 100px;
+    width: 100px;
+}
